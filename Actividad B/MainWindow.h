@@ -2,6 +2,7 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include <Qvector>
 #include "Task.h"
 
 QT_BEGIN_NAMESPACE
@@ -25,7 +26,13 @@ private slots:
     // Nuevo para agregar tareas
     void onTaskUpdated(const QString &taskName, bool completed);
 
+    // Nuevo Slot de eliminacion
+    // Es como que la tarea pide ser eliminada
+    void removeTask(Task *task);
+
 private:
     Ui::MainWindow *ui;
+    // Nuevo: Registro de tareas creadas
+    QVector<Task *> tasks;
 };
 #endif // MAINWINDOW_H

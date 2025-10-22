@@ -19,6 +19,7 @@ MainWindow::~MainWindow()
 }
 
 // Implementacion de Slot personalizado
+// ACTUALIZADO
 void MainWindow::addTask()
 {
     // Pasar mainWindow como Padre
@@ -28,12 +29,18 @@ void MainWindow::addTask()
     connect(newTask, &Task::taskChanged,
             this, &MainWindow::onTaskUpdated);
 
+    // Conexion de Eliminacion
+    connect(newTask, &Task::removed,
+            this, &MainWindow::removeTask);
+
     // Insertar antes del espaciador
     ui->tasksLayout->insertWidget(ui->tasksLayout->count() - 2, newTask);
 
+    // Anadir a registro de tareas
+    tasks.append(newTask);
 };
 
-// NUEVO SLOT
+// SLOT para ACTUALIZAR
 // Cada ves que cada tarea cambia, emite 'taskChanged'
 void MainWindow::onTaskUpdated(const QString &taskName, bool completed)
 {
@@ -46,4 +53,19 @@ void MainWindow::onTaskUpdated(const QString &taskName, bool completed)
     qDebug() << "EVENTO RECIBIDO (desde MainWindow):";
     qDebug() << "   Nombre Tarea:" << taskName;
     qDebug() << "   Completada:" << completed;
+}
+
+// SLOT para ELIMINAR
+void MainWindow::removeTask(Task *task)
+{
+    // Quitar de registro
+    tasks.removeOne(task);
+
+    // Quitar widget de la interfaz
+    ui->tasksLayout->removeWidget(task);
+
+    // Eliminacion segura para eventos
+    task->deleteLater();
+
+    qDebug() << "Tarea eliminada";
 }
