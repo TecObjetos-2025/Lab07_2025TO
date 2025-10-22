@@ -24,6 +24,13 @@
    <item>
     <widget class="QLineEdit" name="taskNameEdit"/>
    </item>
+   <item>
+    <widget class="QPushButton" name="removeButton">
+     <property name="text">
+      <string>Quitar</string>
+     </property>
+    </widget>
+   </item>
   </layout>
  </widget>
  <resources/>
