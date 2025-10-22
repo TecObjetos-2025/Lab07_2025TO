@@ -13,6 +13,11 @@ Task::Task(QWidget *parent)
     // Enviar nuevo estado
     connect(ui->taskCheckBox, &QCheckBox::toggled,
             this, &Task::onStatusToggled);
+
+    // Nueva conexion con Lambda
+    // Emitir senial 'removed' pasando puntero al mismo objeto Task
+    connect(ui->removeButton, &QPushButton::clicked, [this]()
+            { emit removed(this); });
 }
 
 Task::~Task()
