@@ -20,7 +20,7 @@ int main()
     std::vector<int> numeros = {1, 2, 3, 4, 5};
     std::cout << "Imprimiendo vector con std::for_each: ";
 
-    // Aplicando
+    // Aplicando lambda para imprimir cada elemento al iterarlo
     std::for_each(numeros.begin(), numeros.end(), [](int n)
                   { std::cout << n << " "; });
     std::cout << std::endl;
